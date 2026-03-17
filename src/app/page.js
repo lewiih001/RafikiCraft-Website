@@ -366,7 +366,7 @@ import Link from "next/link";
 const SERVICES_OVERVIEW = [
   {
     title: "Software Solutions",
-    desc: "We craft software solution that serve your business needs. Our solutions span web applications, mobile applications and enterprise solutions (ERP - Next), crafted to power your business growth.",
+    desc: "We craft software solutions that serve your business needs. Our solutions span web applications, mobile applications, and enterprise solutions (ERP - Next), crafted to power your business growth.",
     href: "#development",
     icon: "💻",
   },
@@ -375,6 +375,35 @@ const SERVICES_OVERVIEW = [
     desc: "Our end-to-end cybersecurity services are designed to stay steps ahead of threats. Through IT audits, vulnerability assessments, penetration testing, we give you a clear view of risks and a concrete plan to eliminate them.",
     href: "#cyber",
     icon: "🛡️",
+  },
+  {
+    title: "AI & Automation",
+    desc: "Transform operations through intelligent solutions that redefine business efficiency. We engineer intelligent solutions that redefine business efficiency by integrating AI to transform data into actionable insights.",
+    href: "#ai-automation",
+    icon: "⚡",
+  },
+];
+
+const WHY_US = [
+  {
+    title: "Technical Expertise",
+    desc: "A talented team with a proven track record of delivering innovative technology solutions.",
+    icon: "🔧",
+  },
+  {
+    title: "Impact Focused",
+    desc: "We are not just a technology vendor, but a partner dedicated to enabling your business achieve more by leveraging technology.",
+    icon: "🎯",
+  },
+  {
+    title: "Full Ownership",
+    desc: "We take full ownership of outcomes, not just outputs.",
+    icon: "⚙️",
+  },
+  {
+    title: "Cost to Value",
+    desc: "We value your investment, and we want to make every investment count.",
+    icon: "💰",
   },
 ];
 
@@ -394,7 +423,7 @@ export default function RafikiCraftPage() {
   };
 
   return (
-    <div className="bg-white text-[#0B1E33] min-h-screen antialiased">
+    <div className="bg-[#F8FAFF] text-[#0B1E33] min-h-screen antialiased">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
 
@@ -421,17 +450,34 @@ export default function RafikiCraftPage() {
         .delay-4 { animation-delay: 0.4s; opacity: 0; }
 
         .glass-card {
-          background: rgba(11, 30, 51, 0.02);
+          background: rgba(255, 255, 255, 0.7);
           backdrop-filter: blur(10px);
-          border: 1px solid rgba(11, 30, 51, 0.08);
+          border: 1px solid rgba(37, 99, 235, 0.1);
         }
 
-        .gradient-border {
-          position: relative;
-          border-radius: 1.5rem;
+        .service-card {
           background: white;
-          border: 1px solid rgba(11, 30, 51, 0.08);
-          box-shadow: 0 4px 20px rgba(11, 30, 51, 0.03);
+          border-radius: 1.5rem;
+          border: 1px solid rgba(37, 99, 235, 0.15);
+          box-shadow: 0 10px 30px -10px rgba(37, 99, 235, 0.1);
+          transition: all 0.3s ease;
+        }
+        .service-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.2);
+          border-color: rgba(37, 99, 235, 0.3);
+        }
+
+        .why-us-card {
+          background: white;
+          border-radius: 1rem;
+          padding: 1.5rem;
+          border: 1px solid rgba(37, 99, 235, 0.1);
+          transition: all 0.3s ease;
+        }
+        .why-us-card:hover {
+          border-color: rgba(37, 99, 235, 0.3);
+          box-shadow: 0 10px 25px -8px rgba(37, 99, 235, 0.15);
         }
 
         .text-pesa-blue {
@@ -439,14 +485,23 @@ export default function RafikiCraftPage() {
         }
 
         .bg-gradient-primary {
-          background: linear-gradient(135deg, #F5F9FF 0%, #FFFFFF 100%);
+          background: linear-gradient(135deg, #E8F0FE 0%, #F8FAFF 100%);
         }
 
         .bg-gradient-secondary {
           background: linear-gradient(135deg, #0B1E33 0%, #1E3A8A 100%);
         }
 
-        /* Navigation Links - Pure Black */
+        .bg-soft-blue {
+          background: #F0F5FF;
+        }
+
+        .bg-subtle-pattern {
+          background-image: radial-gradient(circle at 30% 40%, rgba(37, 99, 235, 0.03) 0%, transparent 30%),
+                            radial-gradient(circle at 70% 60%, rgba(37, 99, 235, 0.03) 0%, transparent 30%);
+        }
+
+        /* Navigation Links */
         .nav-link {
           color: #000000;
           font-size: 1.1rem;
@@ -468,7 +523,7 @@ export default function RafikiCraftPage() {
           color: #2563EB;
         }
 
-        /* Primary Button Style - Filled Blue */
+        /* Button Styles */
         .btn-primary {
           background: #2563EB;
           color: white;
@@ -481,7 +536,6 @@ export default function RafikiCraftPage() {
           box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.3);
         }
 
-        /* Secondary Button Style - Outlined */
         .btn-secondary {
           background: transparent;
           color: #2563EB;
@@ -505,7 +559,7 @@ export default function RafikiCraftPage() {
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-white/90 backdrop-blur-2xl border-b border-[#0B1E33]/10 py-4"
+            ? "bg-white/90 backdrop-blur-2xl border-b border-[#2563EB]/10 py-4"
             : "bg-transparent py-6"
         }`}
       >
@@ -567,9 +621,10 @@ export default function RafikiCraftPage() {
       </nav>
 
       {/* Hero Section */}
-      <section id="home" className="relative min-h-screen flex items-center pt-24 overflow-hidden bg-gradient-primary">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_50%,rgba(37,99,235,0.03)_0%,transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_80%,rgba(11,30,51,0.02)_0%,transparent_50%)]" />
+      <section id="home" className="relative min-h-screen flex items-center pt-24 overflow-hidden bg-soft-blue">
+        <div className="absolute inset-0 bg-subtle-pattern" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_50%,rgba(37,99,235,0.05)_0%,transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_80%,rgba(37,99,235,0.03)_0%,transparent_50%)]" />
         
         <div className="max-w-7xl mx-auto px-6 lg:px-10 w-full relative z-10">
           <div className="max-w-3xl">
@@ -579,7 +634,7 @@ export default function RafikiCraftPage() {
               <span className="block text-pesa-blue animate-fade-in delay-3">Powers Businesses</span>
             </h1>
             
-            <p className="text-black text-base md:text-lg max-w-2xl leading-relaxed animate-fade-in delay-4 mb-8">
+            <p className="text-black/70 text-base md:text-lg max-w-2xl leading-relaxed animate-fade-in delay-4 mb-8">
               We work with teams who need technology solutions that work. Every project is tied to a clear business need.
             </p>
             
@@ -602,34 +657,35 @@ export default function RafikiCraftPage() {
       </section>
 
       {/* Services Section */}
-      <section id="services" className="py-32 px-6 lg:px-10 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20">
-            <h2 className="text-5xl md:text-6xl font-bold mb-6 text-[#0B1E33]">Our Services</h2>
+      <section id="services" className="py-32 px-6 lg:px-10 bg-gradient-primary relative overflow-hidden">
+        <div className="absolute inset-0 bg-subtle-pattern opacity-30" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl md:text-6xl font-bold mb-4 text-[#0B1E33]">Our Services</h2>
             <p className="text-[#0B1E33]/60 text-xl max-w-2xl mx-auto">
               Comprehensive technology solutions tailored to your business needs
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             {SERVICES_OVERVIEW.map((service, i) => (
               <div
                 key={i}
-                className="gradient-border p-10 hover:translate-y-[-4px] transition-all duration-500 group"
+                className="service-card p-8 group"
               >
                 <div className="text-5xl mb-6">{service.icon}</div>
-                <h3 className="text-3xl font-bold mb-4 text-[#0B1E33] group-hover:text-[#2563EB] transition-all">
+                <h3 className="text-2xl font-bold mb-4 text-[#0B1E33] group-hover:text-[#2563EB] transition-all">
                   {service.title}
                 </h3>
-                <p className="text-[#0B1E33]/60 text-base leading-relaxed mb-8">
+                <p className="text-[#0B1E33]/60 text-sm leading-relaxed mb-6">
                   {service.desc}
                 </p>
                 <Link
                   href={service.href}
-                  className="inline-flex items-center gap-2 text-[#0B1E33]/60 hover:text-[#2563EB] text-lg font-medium transition-colors"
+                  className="inline-flex items-center gap-2 text-[#2563EB] hover:text-[#1D4ED8] text-sm font-medium transition-colors"
                 >
                   Learn more
-                  <span className="group-hover:translate-x-2 transition-transform text-xl">→</span>
+                  <span className="group-hover:translate-x-2 transition-transform">→</span>
                 </Link>
               </div>
             ))}
@@ -637,10 +693,38 @@ export default function RafikiCraftPage() {
         </div>
       </section>
 
+      {/* Why Us Section - Updated to match Home and Services background */}
+      <section id="why-us" className="py-32 px-6 lg:px-10 bg-gradient-primary relative overflow-hidden">
+        <div className="absolute inset-0 bg-subtle-pattern opacity-30" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl md:text-6xl font-bold text-[#0B1E33]">Why Us</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {WHY_US.map((item, i) => (
+              <div
+                key={i}
+                className="why-us-card group"
+              >
+                <div className="text-3xl mb-4">{item.icon}</div>
+                <h3 className="text-xl font-bold mb-3 text-[#0B1E33] group-hover:text-[#2563EB] transition-colors">
+                  {item.title}
+                </h3>
+                <p className="text-[#0B1E33]/60 text-sm leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Development Section */}
-      <section id="development" className="py-32 px-6 lg:px-10 bg-gradient-primary">
-        <div className="max-w-7xl mx-auto">
-          <div className="gradient-border p-16 md:p-20 bg-white">
+      <section id="development" className="py-32 px-6 lg:px-10 bg-soft-blue relative overflow-hidden">
+        <div className="absolute inset-0 bg-subtle-pattern opacity-50" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="gradient-border p-16 md:p-20 bg-white/80 backdrop-blur-sm">
             <div className="max-w-3xl">
               <h2 className="text-5xl md:text-6xl font-bold mb-8 text-[#0B1E33]">App Development</h2>
               <p className="text-[#0B1E33]/60 text-xl leading-relaxed mb-12">
@@ -651,7 +735,7 @@ export default function RafikiCraftPage() {
               </p>
               <div className="grid sm:grid-cols-3 gap-6 mb-12">
                 {["Design", "Development", "Support"].map((item) => (
-                  <div key={item} className="glass-card rounded-xl p-6 text-center">
+                  <div key={item} className="bg-white/70 backdrop-blur-sm rounded-xl p-6 text-center border border-[#2563EB]/10">
                     <span className="text-[#0B1E33]/70 text-lg">{item}</span>
                   </div>
                 ))}
@@ -669,7 +753,7 @@ export default function RafikiCraftPage() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-32 px-6 lg:px-10 bg-white">
+      <section id="about" className="py-32 px-6 lg:px-10 bg-gradient-to-b from-white to-[#F5F9FF]">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
@@ -685,7 +769,7 @@ export default function RafikiCraftPage() {
                 ensuring every project delivers measurable value.
               </p>
             </div>
-            <div className="gradient-border p-10">
+            <div className="gradient-border p-10 bg-white">
               <div className="grid grid-cols-2 gap-8">
                 <div className="text-center">
                   <div className="text-5xl font-bold text-[#2563EB] mb-3">50+</div>
@@ -711,7 +795,8 @@ export default function RafikiCraftPage() {
 
       {/* CTA Section */}
       <section className="py-40 px-6 lg:px-10 relative overflow-hidden bg-gradient-secondary">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1)_0%,transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.15)_0%,transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(37,99,235,0.2)_0%,transparent_50%)]" />
         
         <div className="max-w-4xl mx-auto relative z-10 text-center">
           <h2 className="text-6xl md:text-7xl font-bold mb-8 text-white">
@@ -732,7 +817,7 @@ export default function RafikiCraftPage() {
       </section>
 
       {/* Footer */}
-      <footer id="contact" className="border-t border-[#0B1E33]/10 py-20 px-6 lg:px-10 bg-white">
+      <footer id="contact" className="border-t border-[#2563EB]/10 py-20 px-6 lg:px-10 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
             <div className="md:col-span-2">
@@ -762,12 +847,12 @@ export default function RafikiCraftPage() {
               <ul className="space-y-4">
                 <li><Link href="#software" className="text-black/60 hover:text-[#2563EB] text-base transition-colors">Software Solutions</Link></li>
                 <li><Link href="#cyber" className="text-black/60 hover:text-[#2563EB] text-base transition-colors">Cyber Solutions</Link></li>
-                <li><Link href="#consulting" className="text-black/60 hover:text-[#2563EB] text-base transition-colors">IT Consulting</Link></li>
+                <li><Link href="#ai-automation" className="text-black/60 hover:text-[#2563EB] text-base transition-colors">AI & Automation</Link></li>
               </ul>
             </div>
           </div>
 
-          <div className="border-t border-[#0B1E33]/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="border-t border-[#2563EB]/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-black/30 text-base">© Rafiki Craft 2026. All Rights Reserved.</p>
             <div className="flex gap-6">
               <Link href="/privacy" className="text-black/30 hover:text-[#2563EB] text-sm transition-colors">Privacy</Link>
